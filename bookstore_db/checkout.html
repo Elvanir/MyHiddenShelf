@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - My Hidden Shelf</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #f5f5f5, #e0e0e0); /* Soft grey gradient for a refined look */
+    color: #333; /* Dark grey text for readability */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+nav .logo {
+    font-family: 'Merriweather', serif; /* Elegant serif font for logo */
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    text-transform: uppercase; /* For a more refined look */
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: #333;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #8B4513; /* Soft brown hover effect */
+    text-decoration: underline;
+}
+
+nav .menu {
+    display: flex;
+    align-items: center;
+}
+
+nav .menu a {
+    margin-left: 20px;
+}
+
+nav .menu a:first-child {
+    margin-left: 0; /* Remove left margin for the first link */
+}
+
+nav .search-bar {
+    display: flex;
+    align-items: center;
+}
+
+nav input[type="text"] {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-left: 15px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+nav input[type="text"]:focus {
+    border-color: #2e7d32; /* Green focus border for input */
+}
+
+nav button {
+    padding: 8px 15px;
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+        
+
+        h2 {
+            text-align: center;
+            margin: 30px 0;
+            color: #333;
+        }
+
+        .cart-summary {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        form input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button[type="submit"] {
+            background-color: #2e7d32;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #256429;
+        }
+
+        .nav-links {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .total {
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .empty-msg {
+            text-align: center;
+            color: #777;
+        }
+
+.store-title {
+    font-family: 'lora', serif; /* Elegant serif font for a refined look */
+    font-size: 36px; /* Larger font size for emphasis */
+    color: #333; /* Dark grey for contrast */
+    font-weight: 700; /* Bold for importance */
+    text-transform: uppercase; /* Uppercase letters for a more structured and professional look */
+    letter-spacing: 2px; /* Letter spacing for sophistication */
+    text-align: center; /* Centering the title */
+    margin: 40px 0; /* Spacing around the title */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Subtle text shadow for depth */
+}
+ form .Purchase-btn {
+    background-color: #4f4f4f; /* Dark cool grey background */
+    color: white; /* White text */
+    font-size: 16px; /* Font size for readability */
+    padding: 12px 25px; /* Spacing inside the button */
+    border: none; /* Remove default border */
+    border-radius: 8px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    font-weight: bold; /* Make the text bold */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transitions */
+    letter-spacing: 1px; /* Add some letter spacing for style */
+}
+
+form .Purchase-btn:hover {
+    background-color: #3a3a3a; /* Darker grey when hovered */
+    transform: scale(1.05); /* Slightly increase the size on hover */
+}
+
+form .Purchase-btn:focus {
+    outline: none; /* Remove focus outline for a cleaner look */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); /* Subtle shadow when focused */
+}
+
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="store-title"><strong> My Hidden Shelf</strong></div>
+    <div>
+        <a href="books.html">Browse</a>
+        <a href="cart.html">Cart <span id="cart-count" style="background: red; color: white; padding: 2px 6px; border-radius: 12px; font-size: 12px; margin-left: 5px; vertical-align: top;">0</span></a>
+        <a href="checkout.html">Checkout</a>
+        <a href="logout.php">Logout</a>
+        <a href="purchase_history.html">Purchase History</a>
+    </div>
+</nav>
+
+<h2>🧾 Checkout</h2>
+<div class="nav-links"><a href="cart.html">← Back to Cart</a></div>
+
+<!-- ✅ Cart Summary Section -->
+<div id="cart-section" class="cart-summary"></div>
+
+<!-- ✅ Payment Form -->
+<form method="POST" action="checkout.php" onsubmit="return attachCartData()">
+    <input type="text" name="card_number" placeholder="Card Number" required>
+    <input type="text" name="card_expiry" placeholder="Expiry (MM/YY)" required>
+    <input type="text" name="card_cvc" placeholder="CVC" required>
+
+    <input type="hidden" name="cart_data" id="cart-data">
+
+    <button type="submit" class="Purchase-btn">Purchase</button>
+</form>
+
+<script>
+function loadCartSummary() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const summary = document.getElementById('cart-section');
+    if (cart.length === 0) {
+        summary.innerHTML = '<p class="empty-msg">Your cart is empty.</p>';
+        return;
+    }
+
+    let total = 0;
+    let html = '';
+    const grouped = {};
+
+    cart.forEach(item => {
+        if (!grouped[item.title]) {
+            grouped[item.title] = { ...item, quantity: 1 };
+        } else {
+            grouped[item.title].quantity += 1;
+        }
+    });
+
+    for (const key in grouped) {
+        const item = grouped[key];
+        html += `<p>${item.title} (x${item.quantity}) - $${(item.price * item.quantity).toFixed(2)}</p>`;
+        total += item.price * item.quantity;
+    }
+
+    html += `<p class="total">Total: $${total.toFixed(2)}</p>`;
+    summary.innerHTML = html;
+}
+
+function attachCartData() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    if (cart.length === 0) {
+        alert('Cart is empty.');
+        return false;
+    }
+    document.getElementById('cart-data').value = JSON.stringify(cart);
+    return true;
+}
+
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    document.getElementById('cart-count').textContent = cart.length;
+}
+
+loadCartSummary();
+updateCartCount();
+</script>
+
+</body>
+</html>
